@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabito – proplácení domácího nabíjení služebních elektroaut</title>
+<meta name="description" content="Nabito automaticky spočítá a vyúčtuje náhradu za nabíjení služebního elektroauta doma. Bez Excelu, podle platné vyhlášky, s výkazem pro účetní.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f8a5f'/><path d='M18 4 8 18h7l-2 10 11-15h-7z' fill='white'/></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./"><span class="logo-mark">⚡</span>Nabito</a>
+    <nav class="nav">
+      <a class="hide-sm" href="#jak">Jak to funguje</a>
+      <a class="hide-sm" href="#kalkulacka">Kalkulačka</a>
+      <a class="hide-sm" href="#cenik">Ceník</a>
+      <a class="btn btn-primary btn-sm" href="app.html">Vyzkoušet aplikaci</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">Pro firmy se služebními elektroauty</span>
+      <h1>Proplácení domácího nabíjení služebních aut bez Excelu a bez chyb.</h1>
+      <p class="lead">Nabito sečte kWh nabité doma, použije sazbu podle platné vyhlášky a na konci měsíce připraví hotový výkaz pro účetní. Funguje s jakoukoli nabíječkou a s jakýmkoli autem.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#kalkulacka">Spočítat náhradu zdarma</a>
+        <a class="btn btn-ghost" href="app.html">Otevřít aplikaci</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="jak">
+    <div class="wrap">
+      <h2>Jak to funguje</h2>
+      <p class="sub">Tři kroky jednou za měsíc místo přepisování čísel z elektroměrů a knih jízd.</p>
+      <div class="grid-3">
+        <div class="card"><div class="step-no">1</div><h3>Přidáte auta a řidiče</h3><p>SPZ, model a průměrnou spotřebu. Řidiče pozvete e-mailem.</p></div>
+        <div class="card"><div class="step-no">2</div><h3>Řidič zadá nabité kWh</h3><p>Stav podružného elektroměru, export z wallboxu (CSV) nebo ujeté kilometry.</p></div>
+        <div class="card"><div class="step-no">3</div><h3>Účetní dostane výkaz</h3><p>Náhrada podle vyhlášky, rozpad po autech a řidičích, PDF a CSV k zaúčtování.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kalkulacka">
+    <div class="wrap">
+      <h2>Kalkulačka náhrady za domácí nabíjení</h2>
+      <p class="sub">Spočítejte, kolik máte zaměstnanci proplatit za elektřinu nabitou doma do služebního auta.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="seg" role="tablist">
+            <button type="button" class="on" data-mode="kwh">Znám kWh</button>
+            <button type="button" data-mode="km">Znám kilometry</button>
+          </div>
+          <div id="mode-kwh">
+            <div class="field">
+              <label for="c-kwh">Nabito doma za měsíc (kWh)</label>
+              <input id="c-kwh" type="number" min="0" step="0.1" value="180" inputmode="decimal">
+            </div>
+          </div>
+          <div id="mode-km" hidden>
+            <div class="row">
+              <div class="field">
+                <label for="c-km">Ujeto za měsíc (km)</label>
+                <input id="c-km" type="number" min="0" step="1" value="1200" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="c-cons">Spotřeba (kWh/100 km)</label>
+                <input id="c-cons" type="number" min="0" step="0.1" value="17" inputmode="decimal">
+              </div>
+            </div>
+            <div class="field">
+              <label for="c-home">Podíl nabíjení doma (%)</label>
+              <input id="c-home" type="number" min="0" max="100" step="1" value="80" inputmode="numeric">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="c-rate">Sazba (Kč/kWh) <span class="hint">vyhláška 2026</span></label>
+              <input id="c-rate" type="number" min="0" step="0.01" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="c-priv">Soukromé jízdy (%) <span class="hint">nepropláceno</span></label>
+              <input id="c-priv" type="number" min="0" max="100" step="1" value="0" inputmode="numeric">
+            </div>
+          </div>
+          <p class="hint">Výpočet je orientační. Způsob proplácení a odečtu soukromých jízd si ověřte s účetní nebo daňovým poradcem.</p>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="hint">Náhrada za měsíc</div>
+          <div class="big" id="r-month">0 Kč</div>
+          <dl>
+            <dt>Nabito doma</dt><dd id="r-kwh">0 kWh</dd>
+            <dt>Proplácený podíl</dt><dd id="r-share">100 %</dd>
+            <dt>Sazba</dt><dd id="r-rate">0 Kč/kWh</dd>
+            <dt>Za rok (12 měsíců)</dt><dd id="r-year">0 Kč</dd>
+          </dl>
+          <p style="margin:18px 0 0"><a class="btn btn-primary" href="app.html">Počítat to automaticky pro celou firmu</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cenik">
+    <div class="wrap">
+      <h2>Ceník</h2>
+      <p class="sub">Platíte jen za auta, která v daném měsíci vyúčtujete. Prvních 30 dní zdarma. Ceny jsou bez DPH.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Start</h3><p>OSVČ a jednatelé, 1–3 auta</p>
+          <div class="price">149 Kč <small>/ auto / měsíc</small></div>
+          <ul class="ticks"><li>Výpočet podle vyhlášky</li><li>Měsíční PDF výkaz</li><li>Export CSV</li></ul>
+        </div>
+        <div class="card featured">
+          <h3>Firma</h3><p>4–50 aut</p>
+          <div class="price">129 Kč <small>/ auto / měsíc</small></div>
+          <ul class="ticks"><li>Vše ze Startu</li><li>Pozvánky pro řidiče</li><li>Export do účetnictví</li></ul>
+        </div>
+        <div class="card">
+          <h3>Účetní kancelář</h3><p>Více klientů v jednom účtu</p>
+          <div class="price">99 Kč <small>/ auto / měsíc</small></div>
+          <ul class="ticks"><li>Vše z tarifu Firma</li><li>Přepínání mezi klienty</li><li>Hromadné výkazy</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pristup">
+    <div class="wrap">
+      <div class="card" style="max-width:640px">
+        <h2 style="font-size:24px">Chci Nabito pro svou firmu</h2>
+        <p class="sub" style="margin-bottom:18px">Aplikaci teď spouštíme. Prvních 20 firem dostane 3 měsíce za polovic.</p>
+        <form id="lead-form">
+          <div class="row">
+            <div class="field"><label for="l-name">Firma</label><input id="l-name" name="firma" required></div>
+            <div class="field"><label for="l-cars">Počet elektroaut</label><input id="l-cars" name="pocet_aut" type="number" min="1" value="1" required></div>
+          </div>
+          <div class="field"><label for="l-email">E-mail</label><input id="l-email" name="email" type="email" required></div>
+          <button class="btn btn-primary" type="submit">Mám zájem</button>
+          <div id="lead-msg" style="margin-top:12px"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Nabito · Sazba náhrady vychází z vyhlášky o cestovních náhradách platné pro daný rok.</div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script>
+(function () {
+  const cfg = window.NABITO_CONFIG;
+  const years = Object.keys(cfg.rates).map(Number).sort();
+  const latest = years[years.length - 1];
+  const $ = (id) => document.getElementById(id);
+  const fmtKc = (n) => n.toLocaleString("cs-CZ", { maximumFractionDigits: 0 }) + " Kč";
+  const num = (el) => { const v = parseFloat(String(el.value).replace(",", ".")); return isNaN(v) ? 0 : v; };
+  $("yr").textContent = new Date().getFullYear();
+  $("c-rate").value = cfg.rates[latest].toFixed(2);
+  document.querySelector('label[for="c-rate"] .hint').textContent = "vyhláška " + latest;
+
+  let mode = "kwh";
+  document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll(".seg button").forEach((x) => x.classList.toggle("on", x === b));
+    $("mode-kwh").hidden = mode !== "kwh";
+    $("mode-km").hidden = mode !== "km";
+    calc();
+  }));
+
+  function calc() {
+    const kwh = mode === "kwh" ? num($("c-kwh")) : num($("c-km")) * num($("c-cons")) / 100 * num($("c-home")) / 100;
+    const share = Math.min(100, Math.max(0, 100 - num($("c-priv"))));
+    const rate = num($("c-rate"));
+    const month = kwh * rate * share / 100;
+    $("r-month").textContent = fmtKc(month);
+    $("r-kwh").textContent = kwh.toLocaleString("cs-CZ", { maximumFractionDigits: 1 }) + " kWh";
+    $("r-share").textContent = share.toLocaleString("cs-CZ") + " %";
+    $("r-rate").textContent = rate.toLocaleString("cs-CZ", { minimumFractionDigits: 2 }) + " Kč/kWh";
+    $("r-year").textContent = fmtKc(month * 12);
+  }
+  document.querySelectorAll("#kalkulacka input").forEach((i) => i.addEventListener("input", calc));
+  calc();
+
+  $("lead-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    const msg = $("lead-msg");
+    try {
+      if (cfg.formEndpoint) {
+        const r = await fetch(cfg.formEndpoint, { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: JSON.stringify(data) });
+        if (!r.ok) throw new Error("form");
+      } else if (cfg.contactEmail) {
+        const body = encodeURIComponent(`Firma: ${data.firma}\nPočet elektroaut: ${data.pocet_aut}\nE-mail: ${data.email}`);
+        location.href = `mailto:${cfg.contactEmail}?subject=${encodeURIComponent("Zájem o Nabito")}&body=${body}`;
+      } else {
+        try { localStorage.setItem("nabito-lead", JSON.stringify(data)); } catch (_) {}
+      }
+      msg.innerHTML = '<div class="ok">Děkujeme, ozveme se do 2 pracovních dnů.</div>';
+      e.target.reset();
+    } catch (_) {
+      msg.innerHTML = '<div class="notice">Odeslání se nepovedlo. Zkuste to prosím znovu.</div>';
+    }
+  });
+})();
+</script>
+</body>
+</html>

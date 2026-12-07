@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabito – aplikace</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f8a5f'/><path d='M18 4 8 18h7l-2 10 11-15h-7z' fill='white'/></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./"><span class="logo-mark">⚡</span>Nabito</a>
+    <nav class="nav">
+      <span class="badge" id="company-badge">Bez názvu firmy</span>
+      <div class="field" style="margin:0">
+        <input id="month" type="month" aria-label="Měsíc vyúčtování" style="padding:7px 10px">
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="app-shell">
+    <aside class="side" id="side">
+      <button data-view="prehled" class="on">Přehled</button>
+      <button data-view="auta">Auta a řidiči</button>
+      <button data-view="zaznamy">Nabíjení za měsíc</button>
+      <button data-view="import">Import z wallboxu</button>
+      <button data-view="vykaz">Výkaz pro účetní</button>
+      <button data-view="nastaveni">Nastavení</button>
+    </aside>
+
+    <main id="view"></main>
+  </div>
+</div>
+
+<footer class="no-print">
+  <div class="wrap">Zkušební verze: data se ukládají jen ve vašem prohlížeči. Výpočty si ověřte s účetní nebo daňovým poradcem.</div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
